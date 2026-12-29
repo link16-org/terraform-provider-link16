@@ -32,3 +32,8 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+/dist/
+/terraform-provider-link16
+.terraform/
+.terraform.lock.hcl
