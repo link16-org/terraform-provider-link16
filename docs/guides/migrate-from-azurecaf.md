@@ -48,8 +48,11 @@ registration.
 
 ## 3. Check the plan
 
-Run `terraform plan` with refresh enabled, which finds the registered name in the provider's Project. Apply
-only if no resource that uses the name is replaced.
+Run `terraform plan` with refresh enabled, which finds the registered name in the provider's Project.
+
+After a move or an import, the plan can show an in-place update of the `link16_name`. It only records the
+template selector and the original parameters in the state. Neither the `link16_name` nor a resource that
+uses it should be replaced, so don't apply a plan that replaces one.
 
 If the plan can't find exactly one valid registration, it fails. Register the name or import it by ID.
 

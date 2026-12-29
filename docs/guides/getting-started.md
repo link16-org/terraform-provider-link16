@@ -70,7 +70,11 @@ resource "link16_name" "bucket" {
 }
 ```
 
-This gives a name such as `payments-dev-7k2m9`.
+This gives a name such as `payments-dev-7k2m9`. In the shared namespace, a general purpose bucket name must be
+unique within its AWS partition, across all accounts.
+
+For an IAM role, create a template with the alias `iam-role` from `role-`, `workload`, `-` and
+`environment`. The same parameters then give `role-payments-dev`.
 
 ### Kubernetes Namespace
 
@@ -89,8 +93,12 @@ resource "link16_name" "namespace" {
 }
 ```
 
-This gives `payments-dev`. The name can be used in several clusters. For a separate reservation per
-cluster, add a parameter for the cluster to the template.
+This gives `payments-dev`. A Namespace name is unique within its cluster, so several clusters can use the
+same one. For a separate reservation per cluster, add a parameter for the cluster to the template.
+
+For a Service, create a template with the alias `kubernetes-service` from `workload`, `-` and `component`.
+The values `payments` and `api` give `payments-api`, which must be unique among the Services of its
+Namespace.
 
 ## Choose inputs
 
